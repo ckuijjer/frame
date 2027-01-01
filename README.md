@@ -144,7 +144,7 @@ sudo systemctl status frame
 
 ## **OpenDisplay**
 
-`main.py` also starts an [OpenDisplay](https://opendisplay.org) receiver on port 2446, so OpenDisplay clients on the local network can draw on the display. Home Assistant finds it by itself with the [OpenDisplay integration](https://github.com/OpenDisplay/Home_Assistant_Integration). To test it from another computer:
+`main.py` also starts an [OpenDisplay](https://opendisplay.org) receiver on port 2446, so OpenDisplay clients on the local network can draw on the display. To test it from another computer:
 
 ```bash
 uvx --from "py-opendisplay[cli,wifi]" opendisplay scan --lan
@@ -153,6 +153,7 @@ uvx --from "py-opendisplay[cli,wifi]" opendisplay upload --help
 
 - It's for the 7-colour 7.3" Inky Impression (800x480) only, over WiFi only and without a password.
 - The frame covers the edges of the display. Keep content within x 50-750 and y 25-475 (see `config.py`).
+- Home Assistant discovers it with the custom [OpenDisplay integration](https://github.com/OpenDisplay/Home_Assistant_Integration), but version 4.3.0 can't finish its first setup without Bluetooth ([issue 170](https://github.com/OpenDisplay/Home_Assistant_Integration/issues/170)). It needs a small patch to set up over WiFi.
 - The display is identified by the Bluetooth address of the Raspberry Pi. Set `OPENDISPLAY_MAC` in `.env` to override it, and `OPENDISPLAY_PORT` to use another port.
 
 ### **How It Works**
