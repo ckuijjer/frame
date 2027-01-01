@@ -1,14 +1,13 @@
 # Rebuilt 2026-08-27 for Debian 13 / Python 3.13 on Raspberry Pi (armv7l).
-# The venv is created with --system-site-packages; these are provided by apt
-# (no armv7l wheels for py3.13, would need a compiler):
-#   python3-numpy (2.2.4), python3-pil (11.1.0),
-#   python3-cryptography (43.0.0), python3-rpi.gpio (0.7.1a4)
-# pip-installed into the venv:
+# The venv doesn't use the system packages, everything is installed by pip
+# (ready-built for armv7l on PyPI or piwheels). Inky also needs numpy, Pillow,
+# gpiod and smbus2.
 annotated-types==0.8.0
 anyio==4.14.2
 bottle==0.13.4
 feedparser==6.0.14
 feedparser-sgmllib==2.1.0
+gpiod==2.5.0
 gpiodevice==0.1.0
 h11==0.16.0
 httpcore==1.0.9
@@ -16,16 +15,21 @@ httpcore2==2.12.0
 httpx==0.28.1
 httpx2==2.12.0
 idna==3.19
+ifaddr==0.2.0
 inky==2.4.0
 jiter==0.16.0
+numpy==2.5.3
 openai==3.5.0
+pillow==12.3.0
 pydantic==2.13.4
 pydantic_core==2.46.4
 python-dotenv==1.0.1
 requests==2.34.2
+smbus2==0.6.1
 sniffio==1.3.1
 spidev==3.8
 tqdm==4.66.5
 truststore==0.10.4
 typing-inspection==0.4.4
 typing_extensions==4.16.0
+zeroconf==0.154.1

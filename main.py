@@ -4,6 +4,7 @@ from render_news_to_display import render_news_to_display
 from render_image_on_display import render_image_on_display
 from render_overscan import render_overscan
 from display_image_on_inky import CURRENT_IMAGE_PATH
+from opendisplay_receiver import start_opendisplay_receiver
 
 app = Bottle()
 
@@ -74,4 +75,5 @@ def api_render_overscan():
         return {"status": "error", "message": str(e)}
 
 if __name__ == '__main__':
+    start_opendisplay_receiver()
     run(app, host='0.0.0.0', port=8080)
